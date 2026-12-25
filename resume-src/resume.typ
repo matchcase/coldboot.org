@@ -14,11 +14,10 @@
 
 = Experience
 
-// TODO(user): refine Citadel AI dates & bullets
 #resume-entry(
   organization: "Citadel AI",
   title: "Security Engineer",
-  date: "2026 -- Present", // TODO(user): confirm exact month
+  date: "May 2026 -- Present",
   location: "Tokyo, Japan",
   description: [
     - Red-team AI applications and evaluate how LLMs respond to adversarial inputs.
@@ -29,7 +28,7 @@
 #resume-entry(
   organization: "Japan AI, Inc.",
   title: "Platform Engineer",
-  date: "Nov 2025 -- 2026", // TODO(user): confirm exact end month
+  date: "Nov 2025 -- Apr 2026",
   location: "Tokyo, Japan",
   description: [
     - Cut agent tool lookup latency from seconds to milliseconds with a lemmatization-based search tokenizer.
@@ -97,16 +96,18 @@
 
 #resume-project(
   name: "Agent Tooling Suite",
-  detail: [Rust CLIs that run without a daemon. *buildq* queues builds across coding agents, *skid* reconciles skills and MCP servers with a declarative configuration, and *perpetual-stew* (stew) updates and tests agent-built tools.],
+  url: "https://github.com/matchcase/buildq",
+  detail: [Rust CLIs that run without a daemon. #link("https://github.com/matchcase/buildq")[*buildq*] queues builds across coding agents, #link("https://github.com/matchcase/skid")[*skid*] reconciles skills and MCP servers with a declarative configuration, and #link("https://github.com/matchcase/perpetual-stew")[*perpetual-stew*] (stew) updates and tests agent-built tools.],
 )
 
 #resume-project(
   name: "Independent ML Theory Preprints",
-  detail: [*How Much Reweighting Does Attention Compression Need?* gives tight rates for bounded reweighting and a deterministic polynomial-time reduction to rational signing. *One Bit per Reserved Site* finds a schedule log-support threshold for parallel sampling after rejection and a reverse-KL transition.],
+  detail: [#link("https://coldboot.org/papers/bounded-reweighting.pdf")[*How Much Reweighting Does Attention Compression Need?*] gives tight rates for bounded reweighting and a deterministic polynomial-time reduction to rational signing. #link("https://coldboot.org/papers/one-bit-per-reserved-site.pdf")[*One Bit per Reserved Site*] finds a schedule log-support threshold for parallel sampling after rejection and a reverse-KL transition.],
 )
 
 #resume-project(
   name: "plato-oversight",
+  url: "https://github.com/matchcase/plato-oversight",
   detail: "Studies adversarial and geometric limits of oversight across models using their internal representations.",
 )
 
