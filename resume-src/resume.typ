@@ -86,7 +86,7 @@
 #resume-project(
   name: "memlambda",
   url: "https://github.com/matchcase/memlambda",
-  detail: "Typed agent memory runtime in OCaml and Python. Combines static taint tracking with ATMS belief revision, formal soundness proofs and 1,000+ tests.",
+  detail: "Refinement-typed tool IR with static brand and taint checks at declared SQL sinks, plus ATMS belief revision (OCaml and Python). 1,000+ tests and a claim ledger documenting open proof obligations.",
 )
 
 #resume-project(
@@ -102,7 +102,7 @@
 
 #resume-project(
   name: "Independent ML Theory Preprints",
-  detail: [*How Much Reweighting Does Attention Compression Need?* gives tight bounded-reweighting rates and a deterministic polynomial-time reduction to rational signing. *One Bit per Reserved Site* establishes a threshold for parallel non-autoregressive sampling and a reverse-KL transition.],
+  detail: [*How Much Reweighting Does Attention Compression Need?* gives tight rates for bounded reweighting and a deterministic polynomial-time reduction to rational signing. *One Bit per Reserved Site* finds a schedule log-support threshold for parallel sampling after rejection and a reverse-KL transition.],
 )
 
 #resume-project(
@@ -118,7 +118,7 @@
 #resume-project(
   name: "TileEx",
   url: "https://github.com/matchcase/TileEx",
-  detail: [Go tool that extracts tiling patterns by frequency analysis (64 GitHub stars). Also contributed OpenRouter support and custom jailbreak templates to *langcheck*.],
+  detail: [Go tool that extracts tiling patterns by frequency analysis (66 GitHub stars). Also contributed OpenRouter support and custom jailbreak templates to *langcheck*.],
 )
 
 = Education & Certifications

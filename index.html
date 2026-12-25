@@ -53,7 +53,7 @@
         <div class="tracks">
           <section>
             <h2>AI security &amp; agent safety</h2>
-            <p><a href="https://github.com/matchcase/memlambda">memlambda</a> combines typed agent memory, static taint tracking and ATMS belief revision in OCaml and Python. Soundness proofs and 1,000+ tests.</p>
+            <p><a href="https://github.com/matchcase/memlambda">memlambda</a> combines a refinement-typed tool IR with ATMS belief revision in OCaml and Python. It statically checks brands and taint flows to declared SQL sinks. The claim ledger documents 1,000+ tests and open proof obligations.</p>
             <p><a href="#plato-oversight">plato-oversight</a> studies the geometric and adversarial limits of oversight across models.</p>
             <p><strong>ToothAche</strong> is a Mamba + RL Bluetooth L2CAP fuzzer I built at Oxford with Prof. Kasper Rasmussen.</p>
           </section>
@@ -67,8 +67,9 @@
           <section>
             <h2>ML theory &amp; preprints</h2>
             <p><a href="#attention-compression">How Much Reweighting Does Attention Compression Need?</a> Tight rates and a polynomial-time reduction to rational signing.</p>
-            <p><a href="#one-bit">One Bit per Reserved Site</a> finds a randomness threshold for parallel sampling and a finer transition in reverse KL.</p>
-            <p>I also work on <strong>joyce</strong>, a stream-of-consciousness LM, and <strong>mirror</strong>, gaze-steered masked diffusion with 3D Gaussian splatting.</p>
+            <p><a href="#one-bit">One Bit per Reserved Site</a> finds how much hidden-schedule log-support a parallel sampler needs to eliminate bias conditional on validity.</p>
+            <p><strong>joyce</strong> is a stream-of-consciousness LM. <strong>mirror</strong> is a Pepper’s Ghost installation using real-time 3D Gaussian splatting.</p>
+            <p><strong>gaze-text</strong> uses eye tracking to bias attention inside the Transformer during masked text diffusion (MDLM).</p>
           </section>
         </div>
       </div>
@@ -95,7 +96,8 @@
         </article>
         <article id="one-bit">
           <h2>One Bit per Reserved Site</h2>
-          <p>A parallel sampler can get every single-site probability right and still miss a global count constraint. For a two-round, non-autoregressive sampler of balanced binary strings with a square-root reserve, removing bias in total variation or forward KL takes one bit of schedule randomness per reserved site to first order. Reverse KL has a finer, cube-root transition.</p>
+          <p>A two-round parallel sampler can get every single-site probability right and still produce an unbalanced binary string. We reject invalid strings and measure bias only in the distribution of accepted samples.</p>
+          <p>We charge the hidden schedule’s log-support, log<sub>2</sub> K bits for K possible schedules. With a square-root reserve, making total variation or forward KL vanish takes one bit per reserved site to first order. Reverse KL has a finer, cube-root transition.</p>
           <a href="mailto:shahsarthakw@gmail.com?subject=One%20Bit%20per%20Reserved%20Site">Request the preprint</a>
         </article>
       </div>
