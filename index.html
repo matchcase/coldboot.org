@@ -3,47 +3,104 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta property="og:title" content="coldboot.org">
-  <meta property="og:description" content="Security, Hacking and Art.">
-  <meta property="og:image" content="https://coldboot.org/assets/coldboot.png">
-  <meta property="og:url" content="https://coldboot.org">
-  <meta property="og:type" content="website">
-
+    <meta name="description" content="AI Security, Agent Systems, Mathematics, and Art.">
+    <meta property="og:title" content="coldboot.org">
+    <meta property="og:description" content="AI Security, Agent Systems, Mathematics, and Art.">
+    <meta property="og:image" content="https://coldboot.org/assets/coldboot.png">
+    <meta property="og:url" content="https://coldboot.org">
+    <meta property="og:type" content="website">
     <title>coldboot.org</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <div id="overbody">
-    <div id="circle-container"></div>
+    <div id="overbody" aria-hidden="true">
+      <div id="circle-container"></div>
     </div>
-    <div id="textwall"></div>
     <div class="blue-band" id="blue-band">
       <div>
         <div class="website-title">coldboot.org</div>
-        <div class="website-subtitle"><i>Security, Hacking and Art.</i></div>
+        <div class="website-subtitle"><i>AI Security, Agent Systems, Mathematics, and Art.</i></div>
       </div>
-      <div id="nav-box-container">
-        <div class="nav-box selected" id="home-box">
-          <span class="selected-label">SELECTED</span>
-          <span class="nav-text"><span class="nav-bullet">• </span>home</span>
-        </div>
-        <div class="nav-box" id="about-box">
-          <span class="selected-label"></span>
-          <span class="nav-text"><span class="nav-bullet"></span>about</span>
-        </div>
-      </div>
+      <nav id="nav-box-container" aria-label="Main">
+        <a class="nav-box selected" id="home-box" href="#home" aria-current="page"><span class="nav-text">home</span></a>
+        <a class="nav-box" id="about-box" href="#about"><span class="nav-text">about</span></a>
+        <a class="nav-box" id="research-box" href="#research"><span class="nav-text">research</span></a>
+      </nav>
       <div class="qr-code-copyright">
         <img src="assets/code.svg" alt="QR Code" class="qr-code">
-        <div class="rotated-text">© 2024 Sarthak Shah</div>
+        <div class="rotated-text">© 2026 Sarthak Shah</div>
       </div>
       <div class="white-line"></div>
     </div>
 
+    <div id="textwall" inert></div>
+    <main id="research" tabindex="-1" hidden>
+      <header>
+        <h1>Sarthak Shah</h1>
+        <nav aria-label="Writing and profiles">
+          <a href="https://blog.coldboot.org">Blog</a>
+          <a href="https://coldboot.org/resume.pdf">Résumé</a>
+          <a href="https://github.com/matchcase">GitHub</a>
+          <a href="https://x.com/matchescase">X</a>
+        </nav>
+      </header>
+      <div class="overview">
+        <p class="bio">Security Engineer at Citadel AI in Tokyo. I independently study AI security, agent runtimes and ML theory. Previously at Oxford CS and GNU Guix (GSoC ’23).</p>
+        <div class="tracks">
+          <section>
+            <h2>AI security &amp; agent safety</h2>
+            <p><a href="https://github.com/matchcase/memlambda">memlambda</a> combines typed agent memory, static taint tracking and ATMS belief revision in OCaml and Python. Soundness proofs and 1,000+ tests.</p>
+            <p><a href="#plato-oversight">plato-oversight</a> studies the geometric and adversarial limits of oversight across models.</p>
+            <p><strong>ToothAche</strong> is a Mamba + RL Bluetooth L2CAP fuzzer I built at Oxford with Prof. Kasper Rasmussen.</p>
+          </section>
+          <section>
+            <h2>Agent runtimes &amp; tools</h2>
+            <p><a href="https://github.com/matchcase/nom">nom</a> is a cache-native CPS coding agent runtime in Chez Scheme with SQLite and a Rust/Ratatui terminal UI.</p>
+            <p><a href="#buildq">buildq</a> is a daemon-free Rust build queue for parallel coding agents.</p>
+            <p><a href="https://github.com/matchcase/skid">skid</a> keeps skills and MCP servers in sync with a declarative configuration.</p>
+            <p><a href="#perpetual-stew">perpetual-stew</a> (<code>stew</code>) updates and tests agent-built tools automatically.</p>
+          </section>
+          <section>
+            <h2>ML theory &amp; preprints</h2>
+            <p><a href="#attention-compression">How Much Reweighting Does Attention Compression Need?</a> Tight rates and a polynomial-time reduction to rational signing.</p>
+            <p><a href="#one-bit">One Bit per Reserved Site</a> finds a randomness threshold for parallel sampling and a finer transition in reverse KL.</p>
+            <p>I also work on <strong>joyce</strong>, a stream-of-consciousness LM, and <strong>mirror</strong>, gaze-steered masked diffusion with 3D Gaussian splatting.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="notes">
+        <a href="#research">← All research</a>
+        <article id="plato-oversight">
+          <h2>plato-oversight</h2>
+          <p>Can a probe trained on one language model detect misbehavior in another? The models may use different numbers of dimensions to represent the same input. I study how the geometry of the alignment limits what transfers, and how well the probe holds up when a model adapts to it.</p>
+        </article>
+        <article id="buildq">
+          <h2>buildq</h2>
+          <p>Several coding agents can edit in parallel, but their builds compete for the same CPU and memory. This Rust CLI queues local builds in submission order without a background daemon. Short checks can run in a separate queue.</p>
+          <p><code>buildq -- cargo build</code> queues a build. <code>buildq --fast -- cargo check</code> runs a quick check.</p>
+        </article>
+        <article id="perpetual-stew">
+          <h2>perpetual-stew</h2>
+          <p>What happens to a tool after the coding agent that built it finishes its session? <code>stew</code> is an autonomous package manager that keeps those tools up to date and runs their tests as part of maintenance.</p>
+        </article>
+        <article id="attention-compression">
+          <h2>How Much Reweighting Does Attention Compression Need?</h2>
+          <p>How many keys and values must a compressed attention head retain if it can only change their relative weights by a bounded amount? The tight rate is <span class="formula">Θ(ε<sup>−2</sup> max{e<sup>B</sup>, e<sup>(1+a)B</sup>/R})</span>. The preprint also gives a deterministic polynomial-time reduction to rational signing.</p>
+          <a href="mailto:shahsarthakw@gmail.com?subject=Attention%20compression%20preprint">Request the preprint</a>
+        </article>
+        <article id="one-bit">
+          <h2>One Bit per Reserved Site</h2>
+          <p>A parallel sampler can get every single-site probability right and still miss a global count constraint. For a two-round, non-autoregressive sampler of balanced binary strings with a square-root reserve, removing bias in total variation or forward KL takes one bit of schedule randomness per reserved site to first order. Reverse KL has a finer, cube-root transition.</p>
+          <a href="mailto:shahsarthakw@gmail.com?subject=One%20Bit%20per%20Reserved%20Site">Request the preprint</a>
+        </article>
+      </div>
+      <footer>All publications and open-source research are independent of Citadel AI.</footer>
+    </main>
     <script src="script.js"></script>
   </body>
 </html>
