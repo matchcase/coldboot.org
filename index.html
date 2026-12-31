@@ -46,6 +46,10 @@
 
     <main id="about" tabindex="-1" inert>
       <div class="about-topbar">
+        <i class="plate"></i>
+        <i class="hairline line-run"></i>
+        <i class="hairline line-fall"></i>
+        <i class="hairline line-sink"></i>
         <a class="about-brand" href="#">coldboot.org</a>
         <nav class="about-nav" aria-label="Main">
           <a class="nav-box" href="#links">
@@ -59,173 +63,177 @@
       <div class="about-stage">
         <div class="about-scroll">
           <header class="about-spine">
+            <i class="plate"></i>
             <h1>Sarthak Shah</h1>
+            <i class="hairline"></i>
           </header>
           <div class="about-index">
-            <div class="about-intro">
-              <p class="bio">Security Engineer at Citadel AI in Tokyo. I work on AI security, formal verification for agent systems, and ML theory. Previous Recognized Student at Oxford CS, and GNU Guix contributor (GSoC ’23).</p>
-              <nav class="profile-links" aria-label="Writing and profiles">
-                <a href="https://blog.coldboot.org">Blog</a>
-                <a href="https://art.coldboot.org">Art</a>
-                <a href="https://toys.coldboot.org">Toys</a>
-                <a href="https://coldboot.org/resume.pdf">Résumé</a>
-                <a href="https://github.com/matchcase">GitHub</a>
-                <a href="https://x.com/matchescase">X</a>
-              </nav>
-            </div>
-            <div class="filters" role="group" aria-label="Filter works">
-              <button class="filter-box selected" type="button" data-filter="all" aria-pressed="true">
-                <span class="filter-state" aria-hidden="true">SELECTED</span>
-                <span class="dots dots-all" aria-hidden="true"><b class="of-security"><i></i><i></i><i></i></b><b class="of-systems"><i></i><i></i><i></i><i></i><i></i><i></i></b><b class="of-theory"><i></i><i></i><i></i><i></i><i></i></b></span>
-                <span class="filter-label"><span class="filter-bullet" aria-hidden="true">• </span>everything<span class="sr-only">, 14 works</span></span>
-              </button>
-              <button class="filter-box" type="button" data-filter="security" aria-pressed="false">
-                <span class="filter-state" aria-hidden="true"></span>
-                <span class="dots of-security" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="filter-label"><span class="filter-bullet" aria-hidden="true"></span>AI security &amp; agent safety<span class="sr-only">, 3 works</span></span>
-              </button>
-              <button class="filter-box" type="button" data-filter="systems" aria-pressed="false">
-                <span class="filter-state" aria-hidden="true"></span>
-                <span class="dots of-systems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-                <span class="filter-label"><span class="filter-bullet" aria-hidden="true"></span>Agent runtimes &amp; tools<span class="sr-only">, 6 works</span></span>
-              </button>
-              <button class="filter-box" type="button" data-filter="theory" aria-pressed="false">
-                <span class="filter-state" aria-hidden="true"></span>
-                <span class="dots of-theory" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-                <span class="filter-label"><span class="filter-bullet" aria-hidden="true"></span>ML theory, models &amp; art<span class="sr-only">, 5 works</span></span>
-              </button>
-            </div>
-            <div class="tracks" id="tracks">
-              <section class="track of-security" data-track="security" aria-labelledby="track-security">
-                <h2 id="track-security">AI security &amp; agent safety</h2>
-                <ul class="works">
-                  <li class="work">
-                    <h3><a href="https://github.com/matchcase/memlambda">memlambda</a></h3>
-                    <p>Combines a refinement-typed tool IR with ATMS belief revision. Statically checks brands and taint flows to declared SQL sinks; its claim ledger tracks 1,000+ tests alongside open proof obligations.</p>
-                    <ul class="work-spec"><li>OCaml</li><li>Python</li></ul>
-                    <ul class="work-links">
-                      <li><a href="https://github.com/matchcase/memlambda"><span class="sr-only">memlambda: </span>GitHub</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="#plato-oversight">plato-oversight</a></h3>
-                    <p>Studies the geometric and adversarial limits of cross-model oversight probes when models represent the same input in different latent dimensions.</p>
-                    <ul class="work-spec"><li>Paper</li><li>Interp</li></ul>
-                    <ul class="work-links">
-                      <li><a href="#plato-oversight"><span class="sr-only">plato-oversight: </span>Summary</a></li>
-                      <li><a href="papers/plato-oversight.pdf"><span class="sr-only">plato-oversight: </span>PDF</a></li>
-                      <li><a href="https://github.com/matchcase/plato-oversight"><span class="sr-only">plato-oversight: </span>GitHub</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3>ToothAche</h3>
-                    <p>Bluetooth L2CAP protocol fuzzer combining a Mamba state-space model with reinforcement learning, built at Oxford with Prof. Kasper Rasmussen.</p>
-                    <ul class="work-spec"><li>Oxford CS</li><li>Mamba + RL</li></ul>
-                  </li>
-                </ul>
-              </section>
-              <section class="track of-systems" data-track="systems" aria-labelledby="track-systems">
-                <h2 id="track-systems">Agent runtimes &amp; tools</h2>
-                <ul class="works">
-                  <li class="work">
-                    <h3><a href="https://github.com/matchcase/nom">nom</a></h3>
-                    <p>Cache-native coding agent runtime using continuation-passing style (CPS), SQLite state persistence, and a Ratatui terminal interface.</p>
-                    <ul class="work-spec"><li>Chez Scheme</li><li>Rust</li></ul>
-                    <ul class="work-links">
-                      <li><a href="https://github.com/matchcase/nom"><span class="sr-only">nom: </span>GitHub</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="#buildq">buildq</a></h3>
-                    <p>Daemon-free FIFO build queue with thermal/memory gating and fast lanes so parallel coding agents stop thrashing the same machine.</p>
-                    <ul class="work-spec"><li>Rust</li><li>CLI</li></ul>
-                    <ul class="work-links">
-                      <li><a href="#buildq"><span class="sr-only">buildq: </span>Notes</a></li>
-                      <li><a href="https://github.com/matchcase/buildq"><span class="sr-only">buildq: </span>GitHub</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="#perpetual-stew">perpetual-stew</a></h3>
-                    <p>Autonomous package manager that keeps agent-built personal tools alive by updating dependencies, running tests, and working through wishlists.</p>
-                    <ul class="work-spec"><li>stew</li><li>Rust</li></ul>
-                    <ul class="work-links">
-                      <li><a href="#perpetual-stew"><span class="sr-only">perpetual-stew: </span>Notes</a></li>
-                      <li><a href="https://github.com/matchcase/perpetual-stew"><span class="sr-only">perpetual-stew: </span>GitHub</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="https://github.com/matchcase/skid">skid</a></h3>
-                    <p>Declarative synchronizer for coding-agent skills, hooks, and MCP server configurations across tools.</p>
-                    <ul class="work-spec"><li>Rust</li><li>MCP</li></ul>
-                    <ul class="work-links">
-                      <li><a href="https://github.com/matchcase/skid"><span class="sr-only">skid: </span>GitHub</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="https://github.com/matchcase/TileEx">TileEx</a></h3>
-                    <p>Frequency-analysis tiling pattern extractor in Go (66 GitHub stars).</p>
-                    <ul class="work-spec"><li>Go</li><li>Graphics</li></ul>
-                    <ul class="work-links">
-                      <li><a href="https://github.com/matchcase/TileEx"><span class="sr-only">TileEx: </span>GitHub</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="https://blog.coldboot.org/an-introduction-to-parameterized-packages.html">GNU Guix Parameterized Packages</a></h3>
-                    <p>Compile-time parameterized package library built for GNU Guix during Google Summer of Code 2023.</p>
-                    <ul class="work-spec"><li>Scheme</li><li>GSoC ’23</li></ul>
-                    <ul class="work-links">
-                      <li><a href="https://blog.coldboot.org/an-introduction-to-parameterized-packages.html"><span class="sr-only">GNU Guix Parameterized Packages: </span>Writeup</a></li>
-                    </ul>
-                  </li>
-                </ul>
-              </section>
-              <section class="track of-theory" data-track="theory" aria-labelledby="track-theory">
-                <h2 id="track-theory">ML theory, models &amp; art</h2>
-                <ul class="works">
-                  <li class="work">
-                    <h3><a href="#attention-compression">How Much Reweighting Does Attention Compression Need?</a></h3>
-                    <p>Tight sample-complexity rate <span class="formula">Θ(ε<sup>−2</sup> max{e<sup>B</sup>, e<sup>(1+a)B</sup>/R})</span> for bounded-reweighting attention compression, plus a deterministic polynomial-time reduction to rational signing.</p>
-                    <ul class="work-spec"><li>Preprint</li><li>Theory</li></ul>
-                    <ul class="work-links">
-                      <li><a href="#attention-compression"><span class="sr-only">How Much Reweighting Does Attention Compression Need?: </span>Abstract</a></li>
-                      <li><a href="papers/bounded-reweighting.pdf"><span class="sr-only">How Much Reweighting Does Attention Compression Need?: </span>PDF</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="#one-bit">One Bit per Reserved Site</a></h3>
-                    <p>Quantifies how many bits of hidden-schedule log-support a parallel sampler needs to remove bias after rejecting invalid strings, uncovering a sharper cube-root transition under reverse KL.</p>
-                    <ul class="work-spec"><li>Preprint</li><li>Sampling</li></ul>
-                    <ul class="work-links">
-                      <li><a href="#one-bit"><span class="sr-only">One Bit per Reserved Site: </span>Abstract</a></li>
-                      <li><a href="papers/one-bit-per-reserved-site.pdf"><span class="sr-only">One Bit per Reserved Site: </span>PDF</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="https://github.com/matchcase/joyce">joyce</a></h3>
-                    <p>A continuous stream-of-consciousness language model architecture exploring ongoing internal state and working-memory replay.</p>
-                    <ul class="work-spec"><li>Language model</li></ul>
-                    <ul class="work-links">
-                      <li><a href="https://github.com/matchcase/joyce"><span class="sr-only">joyce: </span>GitHub</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="https://art.coldboot.org">art.coldboot.org</a></h3>
-                    <p>Interactive browser installations &amp; live webcam pieces, including <strong>MIRROR</strong> (3D Gaussian splatting Pepper’s Ghost) and <strong>GAZE-TEXT</strong> (eye-tracked masked text diffusion), live on their own subdomain.</p>
-                    <ul class="work-spec"><li>Installations</li><li>WebGL / Webcam</li></ul>
-                    <ul class="work-links">
-                      <li><a href="https://art.coldboot.org"><span class="sr-only">art.coldboot.org: </span>Visit</a></li>
-                    </ul>
-                  </li>
-                  <li class="work">
-                    <h3><a href="https://toys.coldboot.org">toys.coldboot.org</a></h3>
-                    <p>The same projects as pixel-art toys to play with, on a choice of four tiled wallpapers.</p>
-                    <ul class="work-spec"><li>Pixel art</li><li>Playground</li></ul>
-                    <ul class="work-links">
-                      <li><a href="https://toys.coldboot.org"><span class="sr-only">toys.coldboot.org: </span>Visit</a></li>
-                    </ul>
-                  </li>
-                </ul>
-              </section>
+            <div class="about-leaf">
+              <div class="about-intro">
+                <p class="bio">Security Engineer at Citadel AI in Tokyo. I work on AI security, formal verification for agent systems, and ML theory. Previous Recognized Student at Oxford CS, and GNU Guix contributor (GSoC ’23).</p>
+                <nav class="profile-links" aria-label="Writing and profiles">
+                  <a href="https://blog.coldboot.org">Blog</a>
+                  <a href="https://art.coldboot.org">Art</a>
+                  <a href="https://toys.coldboot.org">Toys</a>
+                  <a href="https://coldboot.org/resume.pdf">Résumé</a>
+                  <a href="https://github.com/matchcase">GitHub</a>
+                  <a href="https://x.com/matchescase">X</a>
+                </nav>
+              </div>
+              <div class="filters" role="group" aria-label="Filter works">
+                <button class="filter-box selected" type="button" data-filter="all" aria-pressed="true">
+                  <span class="filter-state" aria-hidden="true">SELECTED</span>
+                  <span class="dots dots-all" aria-hidden="true"><b class="of-security"><i></i><i></i><i></i></b><b class="of-systems"><i></i><i></i><i></i><i></i><i></i><i></i></b><b class="of-theory"><i></i><i></i><i></i><i></i><i></i></b></span>
+                  <span class="filter-label"><span class="filter-bullet" aria-hidden="true">• </span>everything<span class="sr-only">, 14 works</span></span>
+                </button>
+                <button class="filter-box" type="button" data-filter="security" aria-pressed="false">
+                  <span class="filter-state" aria-hidden="true"></span>
+                  <span class="dots of-security" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="filter-label"><span class="filter-bullet" aria-hidden="true"></span>AI security &amp; agent safety<span class="sr-only">, 3 works</span></span>
+                </button>
+                <button class="filter-box" type="button" data-filter="systems" aria-pressed="false">
+                  <span class="filter-state" aria-hidden="true"></span>
+                  <span class="dots of-systems" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="filter-label"><span class="filter-bullet" aria-hidden="true"></span>Agent runtimes &amp; tools<span class="sr-only">, 6 works</span></span>
+                </button>
+                <button class="filter-box" type="button" data-filter="theory" aria-pressed="false">
+                  <span class="filter-state" aria-hidden="true"></span>
+                  <span class="dots of-theory" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                  <span class="filter-label"><span class="filter-bullet" aria-hidden="true"></span>ML theory, models &amp; art<span class="sr-only">, 5 works</span></span>
+                </button>
+              </div>
+              <div class="tracks" id="tracks">
+                <section class="track of-security" data-track="security" aria-labelledby="track-security">
+                  <h2 id="track-security">AI security &amp; agent safety</h2>
+                  <ul class="works">
+                    <li class="work">
+                      <h3><a href="https://github.com/matchcase/memlambda">memlambda</a></h3>
+                      <p>Combines a refinement-typed tool IR with ATMS belief revision. Statically checks brands and taint flows to declared SQL sinks; its claim ledger tracks 1,000+ tests alongside open proof obligations.</p>
+                      <ul class="work-spec"><li>OCaml</li><li>Python</li></ul>
+                      <ul class="work-links">
+                        <li><a href="https://github.com/matchcase/memlambda"><span class="sr-only">memlambda: </span>GitHub</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="#plato-oversight">plato-oversight</a></h3>
+                      <p>Studies the geometric and adversarial limits of cross-model oversight probes when models represent the same input in different latent dimensions.</p>
+                      <ul class="work-spec"><li>Paper</li><li>Interp</li></ul>
+                      <ul class="work-links">
+                        <li><a href="#plato-oversight"><span class="sr-only">plato-oversight: </span>Summary</a></li>
+                        <li><a href="papers/plato-oversight.pdf"><span class="sr-only">plato-oversight: </span>PDF</a></li>
+                        <li><a href="https://github.com/matchcase/plato-oversight"><span class="sr-only">plato-oversight: </span>GitHub</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3>ToothAche</h3>
+                      <p>Bluetooth L2CAP protocol fuzzer combining a Mamba state-space model with reinforcement learning, built at Oxford with Prof. Kasper Rasmussen.</p>
+                      <ul class="work-spec"><li>Oxford CS</li><li>Mamba + RL</li></ul>
+                    </li>
+                  </ul>
+                </section>
+                <section class="track of-systems" data-track="systems" aria-labelledby="track-systems">
+                  <h2 id="track-systems">Agent runtimes &amp; tools</h2>
+                  <ul class="works">
+                    <li class="work">
+                      <h3><a href="https://github.com/matchcase/nom">nom</a></h3>
+                      <p>Cache-native coding agent runtime using continuation-passing style (CPS), SQLite state persistence, and a Ratatui terminal interface.</p>
+                      <ul class="work-spec"><li>Chez Scheme</li><li>Rust</li></ul>
+                      <ul class="work-links">
+                        <li><a href="https://github.com/matchcase/nom"><span class="sr-only">nom: </span>GitHub</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="#buildq">buildq</a></h3>
+                      <p>Daemon-free FIFO build queue with thermal/memory gating and fast lanes so parallel coding agents stop thrashing the same machine.</p>
+                      <ul class="work-spec"><li>Rust</li><li>CLI</li></ul>
+                      <ul class="work-links">
+                        <li><a href="#buildq"><span class="sr-only">buildq: </span>Notes</a></li>
+                        <li><a href="https://github.com/matchcase/buildq"><span class="sr-only">buildq: </span>GitHub</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="#perpetual-stew">perpetual-stew</a></h3>
+                      <p>Autonomous package manager that keeps agent-built personal tools alive by updating dependencies, running tests, and working through wishlists.</p>
+                      <ul class="work-spec"><li>stew</li><li>Rust</li></ul>
+                      <ul class="work-links">
+                        <li><a href="#perpetual-stew"><span class="sr-only">perpetual-stew: </span>Notes</a></li>
+                        <li><a href="https://github.com/matchcase/perpetual-stew"><span class="sr-only">perpetual-stew: </span>GitHub</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="https://github.com/matchcase/skid">skid</a></h3>
+                      <p>Declarative synchronizer for coding-agent skills, hooks, and MCP server configurations across tools.</p>
+                      <ul class="work-spec"><li>Rust</li><li>MCP</li></ul>
+                      <ul class="work-links">
+                        <li><a href="https://github.com/matchcase/skid"><span class="sr-only">skid: </span>GitHub</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="https://github.com/matchcase/TileEx">TileEx</a></h3>
+                      <p>Frequency-analysis tiling pattern extractor in Go (66 GitHub stars).</p>
+                      <ul class="work-spec"><li>Go</li><li>Graphics</li></ul>
+                      <ul class="work-links">
+                        <li><a href="https://github.com/matchcase/TileEx"><span class="sr-only">TileEx: </span>GitHub</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="https://blog.coldboot.org/an-introduction-to-parameterized-packages.html">GNU Guix Parameterized Packages</a></h3>
+                      <p>Compile-time parameterized package library built for GNU Guix during Google Summer of Code 2023.</p>
+                      <ul class="work-spec"><li>Scheme</li><li>GSoC ’23</li></ul>
+                      <ul class="work-links">
+                        <li><a href="https://blog.coldboot.org/an-introduction-to-parameterized-packages.html"><span class="sr-only">GNU Guix Parameterized Packages: </span>Writeup</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </section>
+                <section class="track of-theory" data-track="theory" aria-labelledby="track-theory">
+                  <h2 id="track-theory">ML theory, models &amp; art</h2>
+                  <ul class="works">
+                    <li class="work">
+                      <h3><a href="#attention-compression">How Much Reweighting Does Attention Compression Need?</a></h3>
+                      <p>Tight sample-complexity rate <span class="formula">Θ(ε<sup>−2</sup> max{e<sup>B</sup>, e<sup>(1+a)B</sup>/R})</span> for bounded-reweighting attention compression, plus a deterministic polynomial-time reduction to rational signing.</p>
+                      <ul class="work-spec"><li>Preprint</li><li>Theory</li></ul>
+                      <ul class="work-links">
+                        <li><a href="#attention-compression"><span class="sr-only">How Much Reweighting Does Attention Compression Need?: </span>Abstract</a></li>
+                        <li><a href="papers/bounded-reweighting.pdf"><span class="sr-only">How Much Reweighting Does Attention Compression Need?: </span>PDF</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="#one-bit">One Bit per Reserved Site</a></h3>
+                      <p>Quantifies how many bits of hidden-schedule log-support a parallel sampler needs to remove bias after rejecting invalid strings, uncovering a sharper cube-root transition under reverse KL.</p>
+                      <ul class="work-spec"><li>Preprint</li><li>Sampling</li></ul>
+                      <ul class="work-links">
+                        <li><a href="#one-bit"><span class="sr-only">One Bit per Reserved Site: </span>Abstract</a></li>
+                        <li><a href="papers/one-bit-per-reserved-site.pdf"><span class="sr-only">One Bit per Reserved Site: </span>PDF</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="https://github.com/matchcase/joyce">joyce</a></h3>
+                      <p>A continuous stream-of-consciousness language model architecture exploring ongoing internal state and working-memory replay.</p>
+                      <ul class="work-spec"><li>Language model</li></ul>
+                      <ul class="work-links">
+                        <li><a href="https://github.com/matchcase/joyce"><span class="sr-only">joyce: </span>GitHub</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="https://art.coldboot.org">art.coldboot.org</a></h3>
+                      <p>Interactive browser installations &amp; live webcam pieces, including <strong>MIRROR</strong> (3D Gaussian splatting Pepper’s Ghost) and <strong>GAZE-TEXT</strong> (eye-tracked masked text diffusion), live on their own subdomain.</p>
+                      <ul class="work-spec"><li>Installations</li><li>WebGL / Webcam</li></ul>
+                      <ul class="work-links">
+                        <li><a href="https://art.coldboot.org"><span class="sr-only">art.coldboot.org: </span>Visit</a></li>
+                      </ul>
+                    </li>
+                    <li class="work">
+                      <h3><a href="https://toys.coldboot.org">toys.coldboot.org</a></h3>
+                      <p>The same projects as pixel-art toys to play with, on a choice of four tiled wallpapers.</p>
+                      <ul class="work-spec"><li>Pixel art</li><li>Playground</li></ul>
+                      <ul class="work-links">
+                        <li><a href="https://toys.coldboot.org"><span class="sr-only">toys.coldboot.org: </span>Visit</a></li>
+                      </ul>
+                    </li>
+                  </ul>
+                </section>
+              </div>
             </div>
           </div>
         </div>

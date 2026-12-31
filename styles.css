@@ -89,22 +89,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    z-index: 10;
+    z-index: 30;
     height: 30dvh;
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-    transition:
-        opacity 0.9s ease,
-        transform 1s ease,
-        filter 0.9s ease;
-}
-
-[data-page="about"] .blue-band {
-    opacity: 0;
-    transform: translateY(-2.5dvh);
-    filter: blur(0.45vh);
-    pointer-events: none;
 }
 
 .website-title {
@@ -305,33 +291,9 @@ body {
     flex-direction: column;
     outline: none;
     overflow: clip;
-    background: var(--paper);
     color: var(--ink);
     font-size: clamp(14.5px, 0.86vw, 16.5px);
     line-height: 1.45;
-    opacity: 0;
-    transform: translateY(1.2dvh);
-    filter: blur(0.45vh);
-    visibility: hidden;
-    pointer-events: none;
-    transition:
-        opacity 1s ease,
-        transform 1.05s ease,
-        filter 1s ease,
-        visibility 0s linear 1.05s;
-}
-
-[data-page="about"] #about {
-    opacity: 1;
-    transform: none;
-    filter: none;
-    visibility: visible;
-    pointer-events: auto;
-    transition:
-        opacity 1s ease,
-        transform 1.05s ease,
-        filter 1s ease,
-        visibility 0s;
 }
 
 :where(#about) a {
@@ -376,7 +338,6 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0 var(--pad) var(--edge) 24px;
-    background: var(--blue);
     color: #ffffff;
 }
 
@@ -384,25 +345,46 @@ body {
     color: #ffffff;
 }
 
-/* The cover's white line, turning the corner into the spine */
-.about-topbar::after {
-    content: "";
+/* The cobalt and its white line are separate pieces, so they can travel. */
+.plate,
+.hairline {
     position: absolute;
+    z-index: -1;
+    transform-origin: 0 0;
+    pointer-events: none;
+}
+
+.plate {
+    inset: 0;
+    background: var(--blue);
+}
+
+.hairline {
+    z-index: 1;
+    background: #ffffff;
+}
+
+/* The cover's white line, turning the corner into the spine */
+.line-run {
     left: calc(var(--spine) - var(--edge) - 2px);
     right: 0;
     bottom: var(--edge);
     height: 2px;
-    background: #ffffff;
 }
 
-.about-topbar::before {
-    content: "";
-    position: absolute;
+.line-fall {
     left: calc(var(--spine) - var(--edge) - 2px);
-    bottom: 0;
+    top: calc(var(--bar) - var(--edge) - 2px);
     width: 2px;
-    height: var(--edge);
-    background: #ffffff;
+    height: calc(100dvh - var(--bar) + var(--edge) + 2px);
+}
+
+/* The line's left end rests just below the screen. */
+.line-sink {
+    left: 0;
+    top: 100dvh;
+    width: calc(var(--spine) - var(--edge));
+    height: 2px;
 }
 
 .about-brand {
@@ -449,6 +431,7 @@ body {
 .about-scroll {
     position: absolute;
     inset: 0;
+    isolation: isolate;
     display: grid;
     grid-template-columns: var(--spine) minmax(0, 1fr);
     overflow-y: auto;
@@ -466,18 +449,17 @@ body {
     align-items: center;
     justify-content: center;
     padding-right: var(--edge);
-    background: var(--blue);
     color: #ffffff;
+    z-index: 1;
 }
 
-.about-spine::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: var(--edge);
-    width: 2px;
-    background: #ffffff;
+/* Tucked under the top bar, so the two never show a seam */
+.about-spine .plate {
+    top: -2px;
+}
+
+.about-spine .hairline {
+    display: none;
 }
 
 .about-spine h1 {
@@ -945,11 +927,12 @@ body {
         padding-left: var(--pad);
     }
 
-    .about-topbar::after {
+    .line-run {
         left: 0;
     }
 
-    .about-topbar::before {
+    .line-fall,
+    .line-sink {
         display: none;
     }
 
@@ -976,12 +959,11 @@ body {
         padding: 10px 0 calc(var(--edge) + 16px);
     }
 
-    .about-spine::after {
-        top: auto;
+    .about-spine .hairline {
+        display: block;
         left: 0;
         right: 0;
         bottom: var(--edge);
-        width: auto;
         height: 2px;
     }
 
@@ -1073,6 +1055,212 @@ body {
     .note-code {
         display: none;
     }
+}
+
+/* ---------------------------------------------------------------
+   Passage: the cover strip and the about page are one piece of cobalt.
+   Its right side rises and thins into the top bar while its left end
+   stays where it is and lets down into the spine. The white line bends
+   round the corner between them, and the title rides up into the bar.
+
+   Each rule's own timing is for arriving in that state, so every path
+   runs both ways and can turn round part way. All travel shares --glide
+   and is transform only. The distances are measured in script.js.
+   --------------------------------------------------------------- */
+body {
+    --glide: 1.2s cubic-bezier(0.37, 0, 0.63, 1);
+}
+
+/* Lettering on the cover strip */
+.website-title,
+.website-subtitle,
+#nav-box-container,
+.qr-code-copyright {
+    transition: translate var(--glide), scale var(--glide), opacity 0.65s ease 0.55s;
+}
+
+.website-title {
+    transform-origin: 0 0;
+    transition: translate var(--glide), scale var(--glide), opacity 0.2s ease;
+}
+
+[data-page="about"] .website-subtitle,
+[data-page="about"] #nav-box-container,
+[data-page="about"] .qr-code-copyright {
+    opacity: 0;
+    translate: 0 var(--ride);
+    scale: var(--thin);
+    transition: translate var(--glide), scale var(--glide), opacity 0.5s ease;
+}
+
+/* The title lands exactly on the small one, which then takes its place. */
+[data-page="about"] .website-title {
+    opacity: 0;
+    translate: var(--title-x) var(--title-y);
+    scale: var(--title-k);
+    transition: translate var(--glide), scale var(--glide), opacity 0.2s ease 1s;
+}
+
+.about-brand {
+    transform-origin: 0 0;
+    transition: translate var(--glide), scale var(--glide), opacity 0.2s ease 0.8s;
+}
+
+body:not([data-page="about"]) .about-brand {
+    opacity: 0;
+    translate: var(--brand-x) var(--brand-y);
+    scale: var(--brand-k);
+    transition: translate var(--glide), scale var(--glide), opacity 0.2s ease 0.2s;
+}
+
+/* The strip's own blue gives way to the plates while anything is moving.
+   On the way back the two overlap for a moment in the same place. */
+.blue-band {
+    transition: background-color 0s linear 1.2s;
+}
+
+.white-line {
+    transition: visibility 0s linear 1.2s;
+}
+
+[data-page="about"] .blue-band {
+    background-color: transparent;
+    visibility: hidden;
+    pointer-events: none;
+    transition: background-color 0s, visibility 0s linear 1.25s;
+}
+
+[data-page="about"] .white-line {
+    visibility: hidden;
+    transition: visibility 0s;
+}
+
+body:not([data-page="about"]) #about {
+    visibility: hidden;
+    pointer-events: none;
+    transition: visibility 0s linear 1.3s;
+}
+
+/* Cobalt and hairline */
+.plate,
+.hairline {
+    transition: translate var(--glide), scale var(--glide), opacity 0.6s ease 0.6s;
+}
+
+body:not([data-page="about"]) .about-topbar .plate {
+    translate: 0 var(--arm-y);
+    scale: 1 var(--arm-k);
+}
+
+body:not([data-page="about"]) .about-spine .plate {
+    translate: 0 calc(var(--spine-y) + var(--drift));
+    scale: 1 var(--spine-k);
+}
+
+body:not([data-page="about"]) .line-run {
+    translate: 0 var(--run-y);
+    scale: 1 var(--line-k);
+    opacity: var(--run-opacity);
+    transition: translate var(--glide), scale var(--glide), opacity 0.5s ease;
+}
+
+body:not([data-page="about"]) .line-fall {
+    translate: 0 var(--fall-y);
+    scale: 1 var(--fall-k);
+}
+
+body:not([data-page="about"]) .line-sink {
+    translate: 0 var(--sink-y);
+    scale: 1 var(--line-k);
+}
+
+body:not([data-page="about"]) .about-spine .hairline {
+    translate: 0 calc(var(--spine-line-y) + var(--drift));
+    scale: 1 var(--line-k);
+}
+
+/* Lettering on the about page */
+.about-nav {
+    transition: translate var(--glide), opacity 0.6s ease 0.6s;
+}
+
+body:not([data-page="about"]) .about-nav {
+    opacity: 0;
+    translate: 0 var(--nav-y);
+    transition: translate var(--glide), opacity 0.4s ease;
+}
+
+.about-spine h1 {
+    transition: translate var(--glide), opacity 0.8s ease 0.5s, filter 0.8s ease 0.5s;
+}
+
+body:not([data-page="about"]) .about-spine h1 {
+    opacity: 0;
+    filter: blur(0.8vh);
+    translate: 0 calc(var(--name-y) + var(--drift));
+    transition: translate var(--glide), opacity 0.65s ease, filter 0.65s ease;
+}
+
+.about-leaf {
+    transition: opacity 0.8s ease 0.5s, filter 0.8s ease 0.5s;
+}
+
+body:not([data-page="about"]) .about-leaf {
+    opacity: 0;
+    filter: blur(0.8vh);
+    transition: opacity 0.65s ease, filter 0.65s ease;
+}
+
+body:not([data-page="about"]) :is(.notes, .note) {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, filter 0.8s ease, visibility 0s linear 0.8s;
+}
+
+body:not([data-page="about"]) .note {
+    filter: blur(0.8vh);
+}
+
+/* The page exists only below the rising bar. This edge stays hidden behind it. */
+.about-stage {
+    clip-path: inset(calc(var(--bar) / -2) 0 0 0);
+    transition: clip-path var(--glide);
+}
+
+body:not([data-page="about"]) .about-stage {
+    clip-path: inset(var(--veil) 0 0 0);
+}
+
+/* The links wall clears a little sooner, before the index comes up under it. */
+[data-page="about"] #textwall {
+    transition-duration: 0.7s;
+}
+
+/* Coming back, the index thins out before anything surfaces behind it. */
+[data-page="links"][data-from="about"] #textwall {
+    transition: opacity 0.9s ease 0.35s, filter 0.9s ease 0.35s;
+}
+
+[data-page="cover"][data-from="about"] #overbody {
+    transition: opacity 1.1s ease 0.15s;
+}
+
+/* On a phone the title passes over the two boxes, so they wait for it. */
+@media (max-width: 768px) or (orientation: portrait) {
+    [data-page="about"] .about-nav {
+        transition: translate var(--glide), opacity 0.45s ease 0.8s;
+    }
+}
+
+/* Script only: change or measure something without it animating. */
+.still,
+.still * {
+    transition: none !important;
+}
+
+.measuring * {
+    translate: none !important;
+    scale: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

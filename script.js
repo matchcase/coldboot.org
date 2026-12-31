@@ -5,9 +5,12 @@ const textWall = document.getElementById('textwall');
 const blueBand = document.getElementById('blue-band');
 const aboutPanel = document.getElementById('about');
 const aboutScroll = aboutPanel.querySelector('.about-scroll');
+const aboutBar = aboutPanel.querySelector('.about-topbar');
+const aboutSpine = aboutPanel.querySelector('.about-spine');
 const tracks = document.getElementById('tracks');
 const notes = [...aboutPanel.querySelectorAll('.note')];
 let filterTimer;
+let rest;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 function reduceWeight(weights, index) {
@@ -94,6 +97,100 @@ function generateTextwall() {
     });
 }
 
+// Apply a change to an element without anything inside it animating.
+function still(element, change) {
+    element.classList.add('still');
+    change();
+    void element.offsetWidth;
+    element.classList.remove('still');
+}
+
+// Record where the strip and the about page come to rest. Layout is only read
+// here, never while something is moving.
+function measurePassage() {
+    still(document.body, () => {
+        document.body.classList.add('measuring');
+        const box = selector => document.querySelector(selector).getBoundingClientRect();
+        const text = selector => {
+            const range = document.createRange();
+            range.selectNodeContents(document.querySelector(selector));
+            return range.getBoundingClientRect();
+        };
+        const lying = getComputedStyle(aboutSpine).position !== 'sticky';
+        const scrolled = lying ? aboutScroll.scrollTop : 0;
+        const middle = rect => rect.top + rect.height / 2;
+        rest = {
+            lying,
+            height: window.innerHeight,
+            strip: box('#blue-band'),
+            line: box('.white-line'),
+            title: box('.website-title'),
+            titleText: text('.website-title'),
+            brand: box('.about-brand'),
+            brandText: text('.about-brand'),
+            bar: aboutBar.offsetHeight,
+            spine: aboutSpine.offsetHeight,
+            run: box('.line-run').top,
+            spineLine: box('.about-spine .hairline').top + scrolled,
+            nav: middle(box('.about-nav')),
+            name: middle(box('.about-spine h1')) + scrolled,
+            riders: ['.website-subtitle', '#nav-box-container', '.qr-code-copyright']
+                .map(selector => [selector, middle(box(selector))]),
+        };
+        document.body.classList.remove('measuring');
+        aimPassage();
+    });
+}
+
+// Turn those resting places into the distances CSS travels. Standing up, the
+// spine is the strip's left end. Lying down, it is the strip's lower part,
+// unless it has been scrolled away: then the top bar becomes the whole strip.
+function aimPassage(scrolled = 0) {
+    const { strip, line, bar, spine, title, titleText, brand, brandText } = rest;
+    const drift = rest.lying ? scrolled : 0;
+    const shared = rest.lying && drift < spine;
+    const block = shared ? bar + spine : bar;
+    const arm = shared ? strip.height * bar / block : strip.height;
+    const spineTop = shared ? strip.top + arm : strip.top;
+    const spineHeight = strip.bottom - spineTop;
+    const shrink = brandText.width / titleText.width;
+    // Where a point on the top bar sits on the strip.
+    const onStrip = y => strip.top + y * arm / bar;
+    const away = rest.lying && !shared;
+    const values = {
+        'arm-y': strip.top,
+        'arm-k': arm / bar,
+        'spine-y': away ? -drift : spineTop - bar,
+        'spine-k': away ? 1 : (spineHeight + 2) / (spine + 2),
+        'drift': drift,
+        'run-y': (shared ? onStrip(rest.run) : line.top) - rest.run,
+        'run-opacity': shared ? 0 : 1,
+        'line-k': line.height / 2,
+        'fall-y': line.top - rest.run,
+        'fall-k': line.height / (rest.height - rest.run),
+        'sink-y': line.top - rest.height,
+        'spine-line-y': away ? -drift : line.top - rest.spineLine,
+        'nav-y': onStrip(rest.nav) - rest.nav,
+        'name-y': away ? -drift : shared ? onStrip(rest.name) - rest.name : 0,
+        'veil': strip.top + arm / 2 - bar,
+        'title-x': brandText.left - title.left - shrink * (titleText.left - title.left),
+        'title-y': brandText.top - title.top - shrink * (titleText.top - title.top),
+        'title-k': shrink,
+        'brand-x': titleText.left - brand.left - (brandText.left - brand.left) / shrink,
+        'brand-y': titleText.top - brand.top - (brandText.top - brand.top) / shrink,
+        'brand-k': 1 / shrink,
+        'thin': block / strip.height,
+    };
+    for (const [name, value] of Object.entries(values)) {
+        const unitless = /-k$|opacity|thin/.test(name);
+        document.body.style.setProperty(`--${name}`, unitless ? value : `${value}px`);
+    }
+    for (const [selector, y] of rest.riders) {
+        const ride = (y - strip.top) * block / strip.height - y;
+        document.querySelector(selector).style.setProperty('--ride', `${ride}px`);
+    }
+}
+
 function showPage() {
     const hash = location.hash;
     const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
@@ -104,7 +201,25 @@ function showPage() {
         page = 'about';
     }
     const previousPage = document.body.dataset.page;
+    const note = notes.find(note => note === target) || null;
+    if (page === 'about' && previousPage !== 'about') {
+        // Set the page out while nobody can see it. If it is still on its way
+        // out, leave it as it is and let it turn round.
+        if (getComputedStyle(aboutPanel).visibility === 'hidden') {
+            still(aboutPanel, () => {
+                aboutScroll.scrollTop = 0;
+                aimPassage();
+                openNote(note);
+            });
+        }
+    } else if (previousPage === 'about' && page !== 'about') {
+        const aim = () => aimPassage(aboutScroll.scrollTop);
+        // The strip's lettering must set off from the new distances too.
+        if (getComputedStyle(blueBand).visibility === 'hidden') still(blueBand, aim);
+        else aim();
+    }
     document.body.dataset.page = page;
+    document.body.dataset.from = previousPage || '';
     for (const box of document.querySelectorAll('.nav-box')) {
         const selected = box.hash === '#' + page;
         box.classList.toggle('selected', selected);
@@ -118,25 +233,28 @@ function showPage() {
     textWall.inert = page !== 'links';
     blueBand.inert = page === 'about';
     aboutPanel.inert = page !== 'about';
-    if (page === 'about') showNote(notes.find(note => note === target) || null, previousPage !== 'about');
+    if (page === 'about') showNote(note, previousPage !== 'about');
 }
 
-// A note dissolves over the index, so the index keeps its scroll position.
-function showNote(open, arriving) {
-    const previous = notes.find(note => note.classList.contains('open'));
+function openNote(open) {
     aboutPanel.classList.toggle('has-note', Boolean(open));
     aboutScroll.inert = Boolean(open);
     for (const note of notes) {
         note.classList.toggle('open', note === open);
         note.inert = note !== open;
     }
+}
+
+// A note dissolves over the index, so the index keeps its scroll position.
+function showNote(open, arriving) {
+    const previous = notes.find(note => note.classList.contains('open'));
+    openNote(open);
     if (open) {
         open.scrollTop = 0;
         open.focus({ preventScroll: true });
     } else if (previous && !arriving) {
         aboutScroll.querySelector(`.work h3 a[href="#${previous.id}"]`).focus({ preventScroll: true });
     } else if (arriving) {
-        aboutScroll.scrollTop = 0;
         aboutPanel.focus({ preventScroll: true });
     }
 }
@@ -205,9 +323,17 @@ document.getElementById('overbody').style.backgroundColor = getRandomColor();
 createCircles();
 generateTextwall();
 aboutPanel.querySelectorAll('.note-code').forEach(drawBarcode);
-showPage();
+measurePassage();
+still(document.body, showPage);
+// Fonts can change the title's size. Never re-measure under a moving page.
+document.fonts.ready
+    .then(() => Promise.allSettled(document.getAnimations().map(animation => animation.finished)))
+    .then(measurePassage);
 setInterval(randomizeCircleColors, 1000);
-window.addEventListener('resize', createCircles);
+window.addEventListener('resize', () => {
+    createCircles();
+    measurePassage();
+});
 window.addEventListener('hashchange', showPage);
 aboutPanel.querySelector('.filters').addEventListener('click', event => {
     const box = event.target.closest('.filter-box');
